@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Voice Navigation</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- AI Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<h1>AI Voice Navigation</h1>
+<p>Assistive Navigation System for Visually Impaired</p>
+</header>
+
+<div class="controls">
+
+<button onclick="startListening()">🎤 Voice Command</button>
+<button class="btn location" onclick="getLocation()">
+📍 Detect Location
+</button>
+
+<button class="btn camera" onclick="startCamera()">
+🎥 Start Camera
+</button>
+
+<button class="btn emergency" onclick="emergencyAlert()">
+🚨 Emergency
+</button>
+
+</div>
+
+<div class="panels">
+
+<div class="panel">
+<h2>Navigation Map</h2>
+<div id="map"></div>
+</div>
+
+<div class="panel">
+<h2>Obstacle Detection</h2>
+<video id="camera" autoplay muted></video>
+</div>
+
+</div>
+
+<div class="status">
+
+<p id="status">System Ready</p>
+
+</div>
+
+<footer>
+<p>AI Assistive Technology Project</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+<div id="emergencyOverlay">
+
+<h1>🚨 EMERGENCY 🚨</h1>
+
+<p>Help is being requested</p>
+
+<button id="stopEmergency" onclick="stopEmergency()">
+STOP EMERGENCY
+</button>
+
+</div>
+<audio id="sirenSound" src="bip_pompier.mp3"></audio>
+</body>
+</html>
